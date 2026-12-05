@@ -17,85 +17,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/responsive.css" />
-
-  <!-- Mobile menu fallback styles so the burger works even if responsive.css is not updated yet -->
-  <style>
-    :root { --nav-h: 72px; }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: 0;
-      cursor: pointer;
-      z-index: 1001;
-      padding: 8px;
-    }
-    .hamburger span {
-      width: 26px;
-      height: 2px;
-      background: var(--navy, #102a43);
-      display: block;
-      transition: 0.2s ease;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    @media (max-width: 900px) {
-      .hamburger { display: flex; }
-      .navbar-cta { display: none; }
-
-      .navbar-links {
-        position: fixed;
-        top: var(--nav-h);
-        left: 0;
-        right: 0;
-        background: #fff;
-        flex-direction: column;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.25s ease;
-        box-shadow: 0 12px 30px rgba(0,0,0,.08);
-        z-index: 1000;
-      }
-
-      .navbar-links.open {
-        max-height: calc(100vh - var(--nav-h));
-        padding: 1rem;
-      }
-
-      .navbar-links li { width: 100%; }
-      .navbar-links a {
-        display: block;
-        padding: 0.9rem 0;
-      }
-    }
-
-    .footer {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border, #e6ebf0);
-      color: var(--mid, #627d98);
-      font-size: 0.9rem;
-    }
-    .footer .container {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-  </style>
 </head>
 <body>
 
   <!-- ── NAVIGATION ─────────────────────────── -->
   <nav class="navbar">
     <div class="container">
-<<<<<<< HEAD
-      <a href="./index.html" class="navbar-logo" aria-label="Jhymtech Solutions home">
-=======
       <a href="index.html" class="navbar-logo" aria-label="Jhymtech Solutions home">
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
         <span class="j">J</span>HYMTECH SOLUTIONS
       </a>
 
@@ -106,10 +34,7 @@
         <li><a href="pages/about.html">About</a></li>
         <li><a href="pages/blog.html">Blog</a></li>
         <li><a href="pages/contact.html">Contact</a></li>
-<<<<<<< HEAD
-=======
         <li class="nav-mobile-cta"><a href="pages/contact.html" class="btn btn-primary">Book a call</a></li>
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
       </ul>
 
       <div class="navbar-cta">
@@ -161,11 +86,7 @@
         </div>
       </div>
 
-<<<<<<< HEAD
-      <!-- Browser Mockup -->
-=======
       <!-- Browser Mockup (demo project) -->
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
       <div class="browser-mockup" aria-label="Example website preview">
         <div class="browser-bar">
           <div class="browser-dots">
@@ -323,11 +244,7 @@
             <span class="portfolio-card-sector" style="color:#a78bfa;">Education</span>
             <div>
               <div class="portfolio-card-title">CADRILA Academy</div>
-<<<<<<< HEAD
-              <div class="portfolio-card-url">cadrila.ng</div>
-=======
               <div class="portfolio-card-url">Our own platform</div>
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
             </div>
           </div>
           <div class="portfolio-card-body">
@@ -342,25 +259,11 @@
       </div>
 
       <div class="text-center mt-3">
-<<<<<<< HEAD
-        <a href="pages/portfolio.html" class="btn btn-outline">View full portfolio</a>
-=======
         <a href="pages/portfolio.html" class="btn btn-outline">View all projects</a>
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
       </div>
     </div>
   </section>
 
-<<<<<<< HEAD
-  <!-- ── CTA ─────────────────────────────────── -->
-  <section class="section section-light">
-    <div class="container text-center">
-      <span class="section-label">Ready to start?</span>
-      <h2>Let’s build the site your organisation deserves</h2>
-      <p>Tell us what you need. We’ll reply with clear options and fixed pricing.</p>
-      <div class="mt-3">
-        <a href="pages/contact.html" class="btn btn-primary">Book a free discovery call</a>
-=======
   <!-- ── PROCESS ─────────────────────────────── -->
   <section class="section section-light">
     <div class="container">
@@ -395,46 +298,10 @@
           <h4>Launch &amp; handover</h4>
           <p>You own it all</p>
         </div>
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
       </div>
     </div>
   </section>
 
-<<<<<<< HEAD
-  <!-- ── FOOTER ──────────────────────────────── -->
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Jhymtech Solutions. All rights reserved.</span>
-      <span>
-        <a href="pages/services.html">Services</a> ·
-        <a href="pages/portfolio.html">Work</a> ·
-        <a href="pages/pricing.html">Pricing</a> ·
-        <a href="pages/contact.html">Contact</a>
-      </span>
-    </div>
-  </footer>
-
-  <script>
-    const hamburger = document.getElementById("hamburger");
-    const navbarLinks = document.getElementById("navbar-links");
-
-    hamburger.addEventListener("click", () => {
-      const isOpen = navbarLinks.classList.toggle("open");
-      hamburger.classList.toggle("open", isOpen);
-      hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-
-    navbarLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navbarLinks.classList.remove("open");
-        hamburger.classList.remove("open");
-        hamburger.setAttribute("aria-expanded", "false");
-      });
-    });
-  </script>
-</body>
-</html>
-=======
   <!-- ── CTA ────────────────────────────────── -->
   <section class="cta-section">
     <div class="container">
@@ -476,4 +343,3 @@
   <script src="assets/js/main.js"></script>
 </body>
 </html>
->>>>>>> 451c6c5 (Merge developer review: accessible menu, restore WhatsApp, process, CTA, footer)
