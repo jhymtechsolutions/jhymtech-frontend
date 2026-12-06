@@ -1,0 +1,78 @@
+/* Jhymtech Solutions — inner page styles */
+
+.page-hero {
+  background: var(--navy);
+  padding: 4rem 0 3.5rem;
+  text-align: center;
+}
+.page-hero .section-label { color: var(--teal); }
+.page-hero h1 { color: var(--white); margin-bottom: 0.8rem; }
+.page-hero p {
+  color: rgba(255,255,255,0.7);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.service-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.service-detail:last-child { border-bottom: 0; }
+.service-detail h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.service-from { font-size: 0.85rem; color: var(--mid); margin-top: 1.25rem; }
+.service-from strong { color: var(--navy); font-size: 1.15rem; }
+
+.check-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.6rem;
+  color: var(--dark);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.retainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.retainer-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.25rem;
+}
+.retainer-card.featured { border: 2px solid var(--teal); }
+.retainer-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.retainer-price {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin: 0.5rem 0;
+}
+.retainer-price span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mid);
+}
+.retainer-card p { font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .service-detail {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 2rem 0;
+  }
+  .page-hero { padding: 3rem 0 2.5rem; }
+}
