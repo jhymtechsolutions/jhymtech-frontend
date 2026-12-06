@@ -92,11 +92,12 @@ document.addEventListener('DOMContentLoaded', () => {
         `Hello Jhymtech Solutions, my name is ${formData.name}. ${formData.message}`
       )}`;
 
-      // Backend not connected yet: do not pretend the message was sent
+            // Backend not connected yet: hand the message to WhatsApp instead
       if (!CONFIG.apiBase) {
+        window.open(whatsappLink, '_blank', 'noopener');
         showFormMessage(contactForm,
-          'Our contact form is being connected. Please message us on WhatsApp instead.',
-          'error', whatsappLink);
+          'Opening WhatsApp with your message. If it did not open, tap here:',
+          'info', whatsappLink);
         return;
       }
 

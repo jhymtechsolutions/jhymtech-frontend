@@ -173,3 +173,72 @@
   .addon-row { flex-direction: column; gap: 0.2rem; }
   .addon-row span:last-child { text-align: left; white-space: normal; }
 }
+/* ── Contact page ───────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.contact-form .form-row { margin-bottom: 1.1rem; }
+.contact-form .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+.contact-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  color: var(--dark);
+  background: var(--white);
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0,180,216,0.15);
+}
+.form-help { font-size: 0.8rem; margin-top: 0.75rem; }
+
+.contact-info {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+}
+.contact-info h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.contact-method {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-method:last-of-type { border-bottom: 0; }
+.contact-method-icon { font-size: 1.3rem; line-height: 1.4; }
+.contact-method strong { display: block; color: var(--navy); font-size: 0.92rem; }
+.contact-method span,
+.contact-method a { font-size: 0.88rem; color: var(--mid); }
+.contact-method a { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 600px) {
+  .contact-form .form-row-2 { grid-template-columns: 1fr; }
+}
