@@ -55,44 +55,62 @@
     <div class="container">
       <div class="contact-grid">
 
-        <form id="contact-form" class="contact-form">
+        <form id="contact-form" class="contact-form" novalidate>
           <div class="form-row-2">
             <div>
-              <label for="name">Your name *</label>
-              <input type="text" id="name" name="name" autocomplete="name" required />
+              <label for="organisation">Organisation *</label>
+              <input type="text" id="organisation" name="organisation" autocomplete="organization" maxlength="200" required />
             </div>
             <div>
-              <label for="email">Email *</label>
-              <input type="email" id="email" name="email" autocomplete="email" required />
+              <label for="contactName">Your name *</label>
+              <input type="text" id="contactName" name="contactName" autocomplete="name" maxlength="200" required />
             </div>
           </div>
 
           <div class="form-row-2">
             <div>
-              <label for="phone">Phone / WhatsApp</label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel" />
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required />
             </div>
             <div>
-              <label for="service">What do you need?</label>
-              <select id="service" name="service">
-                <option value="">Select a service</option>
-                <option>Website design &amp; development</option>
-                <option>SEO &amp; content</option>
-                <option>Digital presence</option>
-                <option>Branding &amp; visual identity</option>
-                <option>Monthly retainer</option>
-                <option>Not sure yet</option>
-              </select>
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30" />
             </div>
           </div>
 
           <div class="form-row">
+            <label for="service">What do you need?</label>
+            <select id="service" name="service">
+              <option value="">Select a service</option>
+              <option>Website design &amp; development</option>
+              <option>SEO &amp; content</option>
+              <option>Digital presence</option>
+              <option>Branding &amp; visual identity</option>
+              <option>Monthly retainer</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form-row">
             <label for="message">Tell us about your project *</label>
-            <textarea id="message" name="message" required></textarea>
+            <textarea id="message" name="message" maxlength="4500" required></textarea>
+          </div>
+
+          <!-- Spam trap: people never see or fill this -->
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="hp">Leave this field empty</label>
+            <input type="text" id="hp" name="hp" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-row" style="display:flex;gap:0.6rem;align-items:flex-start;">
+            <input type="checkbox" id="consent" name="consent" style="width:auto;margin-top:0.3rem;" />
+            <label for="consent" style="font-weight:500;margin-bottom:0;">
+              I agree that Jhymtech Solutions may use these details to reply to my enquiry. *
+            </label>
           </div>
 
           <button type="submit" class="btn btn-primary">Send message</button>
-          <p class="form-help">Sending opens WhatsApp with your message ready to send. We use your details only to reply to your enquiry.</p>
+          <p class="form-help">Your details are used only to respond to your enquiry.</p>
         </form>
 
         <aside class="contact-info">

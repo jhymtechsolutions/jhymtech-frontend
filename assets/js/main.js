@@ -1,12 +1,11 @@
 /* ═══════════════════════════════════════════════
    JHYMTECH SOLUTIONS — Main JavaScript
-   Version: 1.1
+   Version: 1.2
    ═══════════════════════════════════════════════ */
 
-// ── Site settings (edit here only) ───────────────
 const CONFIG = {
-  apiBase: '',                 // e.g. 'https://your-api.up.railway.app' once the backend is deployed
-  whatsapp: '2349092846548'    // your number, international format, no + or spaces
+  apiBase: 'https://jhymtechsolutions-backend-production.up.railway.app',
+  whatsapp: '2349092846548'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -28,9 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.classList.toggle('open', isOpen);
       hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
-
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeMenu();
     });
@@ -45,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Scroll reveal ──────────────────────────────
   const revealElements = document.querySelectorAll('.service-card, .portfolio-card, .process-step');
-
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -65,6 +61,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ── Helpers for the contact form ───────────────
+  function whatsappUrl(text) {
+    return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  }
+
+  function showFormMessage(form, message, type, linkUrl, linkText) {
+    let msg = form.querySelector('.form-message');
+    if (!msg) {
+      msg = document.createElement('div');
+      msg.className = 'form-message';
+      msg.setAttribute('role', 'alert');
+      form.appendChild(msg);
+    }
+    msg.textContent = message + ' ';
+    if (linkUrl) {
+      const a = document.createElement('a');
+      a.href = linkUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = linkText || 'Open WhatsApp';
+      a.style.fontWeight = '700';
+      a.style.textDecoration = 'underline';
+      msg.appendChild(a);
+    }
+    const isError = type === 'error';
+    msg.style.cssText = `
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 1rem;
+      background: ${isError ? '#FEF2F2' : '#F0FAFE'};
+      color: ${isError ? '#B91C1C' : '#0077B6'};
+      border: 1px solid ${isError ? '#FECACA' : '#B8E8F5'};
+    `;
+  }
+
+  function showSuccess(form, reference) {
+    const box = document.createElement('div');
+    box.setAttribute('role', 'status');
+    box.style.cssText = 'padding:2rem 1.5rem;border:1px solid #B8E8F5;background:#F0FAFE;border-radius:10px;';
+
+    const title = document.createElement('h3');
+    title.textContent = 'Thank you. Your request has been received.';
+    title.style.marginBottom = '0.5rem';
+
+    const text = document.createElement('p');
+    text.textContent = reference
+      ? `Your reference is ${reference}. We will reply to the email or phone number you gave us.`
+      : 'We will reply to the email or phone number you gave us.';
+    text.style.marginBottom = '1.25rem';
+
+    const wa = document.createElement('a');
+    wa.className = 'btn btn-whatsapp';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.textContent = '💬 Message us on WhatsApp';
+    wa.href = whatsappUrl(
+      reference
+        ? `Hello Jhymtech Solutions, I just sent a request on your website. Reference ${reference}.`
+        : 'Hello Jhymtech Solutions, I just sent a request on your website.'
+    );
+
+    box.appendChild(title);
+    box.appendChild(text);
+    box.appendChild(wa);
+    form.replaceWith(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   // ── Contact form ───────────────────────────────
   const contactForm = document.getElementById('contact-form');
 
@@ -72,84 +137,75 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
+      const field = (name) => {
+        const el = contactForm.querySelector(`[name="${name}"]`);
+        return el ? String(el.value || '').trim() : '';
+      };
+      const consentBox = contactForm.querySelector('[name="consent"]');
       const submitBtn = contactForm.querySelector('[type="submit"]');
       const originalText = submitBtn.textContent;
 
-      const formData = {
-        name:    contactForm.querySelector('[name="name"]').value.trim(),
-        email:   contactForm.querySelector('[name="email"]').value.trim(),
-        phone:   contactForm.querySelector('[name="phone"]')?.value.trim() || '',
-        service: contactForm.querySelector('[name="service"]')?.value || '',
-        message: contactForm.querySelector('[name="message"]').value.trim()
+      const service = field('service');
+      const payload = {
+        type: 'general',
+        organisation: field('organisation'),
+        contactName: field('contactName'),
+        email: field('email'),
+        phone: field('phone'),
+        message: (service ? `Service: ${service}\n\n` : '') + field('message'),
+        consent: !!(consentBox && consentBox.checked),
+        hp: field('hp')
       };
 
-      if (!formData.name || !formData.email || !formData.message) {
-        showFormMessage(contactForm, 'Please fill in all required fields.', 'error');
+      if (!payload.organisation || !payload.contactName || !payload.email || !field('message')) {
+        showFormMessage(contactForm, 'Please fill in all the required fields.', 'error');
+        return;
+      }
+      if (!payload.consent) {
+        showFormMessage(contactForm, 'Please tick the box to confirm you agree before sending.', 'error');
         return;
       }
 
-      const whatsappLink = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(
-        `Hello Jhymtech Solutions, my name is ${formData.name}. ${formData.message}`
-      )}`;
-
-            // Backend not connected yet: hand the message to WhatsApp instead
-      if (!CONFIG.apiBase) {
-        window.open(whatsappLink, '_blank', 'noopener');
-        showFormMessage(contactForm,
-          'Opening WhatsApp with your message. If it did not open, tap here:',
-          'info', whatsappLink);
-        return;
-      }
+      const fallbackLink = whatsappUrl(
+        `Hello Jhymtech Solutions, my name is ${payload.contactName} from ${payload.organisation}. ${field('message')}`
+      );
 
       submitBtn.textContent = 'Sending...';
       submitBtn.disabled = true;
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+
       try {
-        const response = await fetch(`${CONFIG.apiBase}/api/inquiries`, {
+        const res = await fetch(`${CONFIG.apiBase}/api/requests`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
 
-        if (!response.ok) throw new Error('Server error');
-        window.location.href = new URL('thank-you.html', window.location.href).href;
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'The request could not be saved.');
+        }
+        showSuccess(contactForm, data.reference);
       } catch (error) {
-        showFormMessage(contactForm,
-          'Sorry, your message could not be sent. Please try again or message us on WhatsApp.',
-          'error', whatsappLink);
+        clearTimeout(timer);
+        const detail = error.name === 'AbortError'
+          ? 'The server took too long to respond.'
+          : error.message;
+        showFormMessage(
+          contactForm,
+          `${detail} You can try again, or message us on WhatsApp instead.`,
+          'error',
+          fallbackLink,
+          'Open WhatsApp'
+        );
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
       }
     });
-  }
-
-  function showFormMessage(form, message, type, whatsappLink) {
-    let msg = form.querySelector('.form-message');
-    if (!msg) {
-      msg = document.createElement('div');
-      msg.className = 'form-message';
-      form.appendChild(msg);
-    }
-    msg.textContent = message + ' ';
-    if (whatsappLink) {
-      const a = document.createElement('a');
-      a.href = whatsappLink;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'Open WhatsApp';
-      a.style.fontWeight = '700';
-      a.style.textDecoration = 'underline';
-      msg.appendChild(a);
-    }
-    msg.style.cssText = `
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      margin-top: 1rem;
-      background: ${type === 'error' ? '#FEF2F2' : '#F0FAFE'};
-      color: ${type === 'error' ? '#B91C1C' : '#0077B6'};
-      border: 1px solid ${type === 'error' ? '#FECACA' : '#B8E8F5'};
-    `;
   }
 
   // ── Smooth scroll for in-page anchors ──────────
