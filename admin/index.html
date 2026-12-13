@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Jhymtech Solutions</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <main id="login-view" class="login-wrap">
+    <form id="login-form" class="login-card">
+      <div class="brand"><span class="j">J</span>HYMTECH SOLUTIONS</div>
+      <h1>Admin sign in</h1>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="username" required />
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password" required />
+      <button type="submit" class="btn primary">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="j">J</span>HYMTECH <span class="muted">Admin</span></div>
+      <div class="topbar-right">
+        <span id="who" class="muted"></span>
+        <button id="logout" class="btn ghost">Sign out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="stats" class="stats"></section>
+
+      <section class="toolbar">
+        <input id="q" type="search" placeholder="Search organisation, name, email, funder..." />
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="in_review">In review</option>
+          <option value="plan_sent">Plan sent</option>
+          <option value="paid">Paid</option>
+          <option value="closed">Closed</option>
+        </select>
+        <select id="filter-type">
+          <option value="">All types</option>
+          <option value="readiness_check">Readiness check</option>
+          <option value="proposal">Proposal</option>
+          <option value="business_plan">Business plan</option>
+          <option value="general">General</option>
+        </select>
+        <button id="refresh" class="btn ghost">Refresh</button>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Received</th><th>Organisation</th><th>Contact</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="muted center" hidden>No requests found.</p>
+      </section>
+
+      <nav class="pager">
+        <button id="prev" class="btn ghost">Previous</button>
+        <span id="page-info" class="muted"></span>
+        <button id="next" class="btn ghost">Next</button>
+      </nav>
+    </main>
+
+    <aside id="drawer" class="drawer" hidden aria-label="Request details">
+      <div class="drawer-head">
+        <h2 id="d-title">Request</h2>
+        <button id="d-close" class="btn ghost">Close</button>
+      </div>
+      <div id="d-body"></div>
+    </aside>
+    <div id="backdrop" class="backdrop" hidden></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>
