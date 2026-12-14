@@ -167,7 +167,7 @@
   }
 
   function row(label, content) {
-    if (content == null || content === '') return null;
+    if (content == null || content === '') return document.createDocumentFragment();
     const value = el('div', { class: 'f-value' });
     if (typeof content === 'string') value.textContent = content;
     else value.appendChild(content);
