@@ -263,6 +263,15 @@
             </div>
           </div>
 
+                    <div class="form-row">
+            <label for="interest">What are you requesting?</label>
+            <select id="interest" name="interest">
+              <option value="Free readiness check">Free readiness check</option>
+              <option value="Readiness Plan">Readiness Plan (full written assessment)</option>
+              <option value="Proposal or application help">Help writing a proposal or application</option>
+            </select>
+          </div>
+
           <div class="form-row">
             <label for="message">Anything else we should know?</label>
             <textarea id="message" name="message" maxlength="4500"></textarea>
@@ -433,7 +442,7 @@
           pastGrants: val('pastGrants'),
           teamSize: val('teamSize')
         },
-        message: val('message'),
+        message: 'Requested: ' + val('interest') + (val('message') ? '\n\n' + val('message') : ''),
         consent: !!form.elements['consent'].checked,
         hp: val('hp')
       };
