@@ -6,7 +6,14 @@
   const USER_KEY = 'jhy_admin_user';
 
   const STATUSES = { new: 'New', in_review: 'In review', plan_sent: 'Plan sent', paid: 'Paid', closed: 'Closed' };
-  const TYPES = { readiness_check: 'Readiness check', proposal: 'Proposal', business_plan: 'Business plan', general: 'General' };
+  const TYPES = {
+    readiness_check: 'Free readiness check', readiness_plan: 'Readiness plan',
+    grant_proposal: 'Grant proposal', concept_note: 'Concept note', eoi: 'Expression of Interest',
+    results_framework: 'Results / M&E framework', budget: 'Budget and narrative',
+    business_plan: 'Business plan', capacity_statement: 'Capacity statement',
+    research: 'Research', academic_support: 'Academic support', other: 'Other',
+    general: 'General enquiry', proposal: 'Proposal (older)'
+  };
   const PROFILE_LABELS = {
     cacRegistered: 'CAC registered',
     yearsOperating: 'Years operating',
@@ -133,6 +140,7 @@
     const params = new URLSearchParams({ page: String(state.page), limit: '20' });
     if ($('filter-status').value) params.set('status', $('filter-status').value);
     if ($('filter-type').value) params.set('type', $('filter-type').value);
+    if ($('filter-category').value) params.set('category', $('filter-category').value);
     if ($('q').value.trim()) params.set('q', $('q').value.trim());
 
     const res = await api('/api/requests?' + params.toString());
@@ -264,7 +272,11 @@
         body.appendChild(row(PROFILE_LABELS[key], PROFILE_VALUES[p[key]] || String(p[key])));
       }
     });
-
+    (r.details || []).forEach((d) => {
+      body.appendChild(el('div', { class: 'f' },
+        el('div', { class: 'f-label', text: d.label }),
+        el('div', { class: 'f-value pre', text: d.value })));
+    });
     if (r.message) {
       body.appendChild(el('div', { class: 'f' },
         el('div', { class: 'f-label', text: 'Message' }),
@@ -360,6 +372,7 @@
   $('refresh').addEventListener('click', refreshAll);
   $('filter-status').addEventListener('change', () => { state.page = 1; refreshAll(); });
   $('filter-type').addEventListener('change', () => { state.page = 1; refreshAll(); });
+  $('filter-category').addEventListener('change', () => { state.page = 1; refreshAll(); });
   $('q').addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { state.page = 1; refreshAll(); }, 350);
