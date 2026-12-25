@@ -1,11 +1,16 @@
 (() => {
   'use strict';
 
-  const API = 'https://jhymtechsolutions-backend-production.up.railway.app';
+  const API = (window.JHY_CONFIG && window.JHY_CONFIG.apiBase) ||
+    'https://jhymtechsolutions-backend-production.up.railway.app';
   const TOKEN_KEY = 'jhy_admin_token';
   const USER_KEY = 'jhy_admin_user';
 
-  const STATUSES = { new: 'New', in_review: 'In review', plan_sent: 'Plan sent', paid: 'Paid', closed: 'Closed' };
+  const STATUSES = {
+    new: 'New', in_review: 'In review', check_sent: 'Check sent', plan_sent: 'Plan sent',
+    accepted: 'Accepted', in_delivery: 'In delivery', delivered: 'Delivered', closed: 'Closed'
+  };
+  const CATEGORIES = { business_development: 'Business development', research: 'Research', other: 'Other' };
   const TYPES = {
     readiness_check: 'Free readiness check', readiness_plan: 'Readiness plan',
     grant_proposal: 'Grant proposal', concept_note: 'Concept note', eoi: 'Expression of Interest',
@@ -73,7 +78,7 @@
     const headers = { 'Content-Type': 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), 40000);
     try {
       const res = await fetch(API + path, { ...options, headers, signal: controller.signal });
       const data = await res.json().catch(() => ({}));
@@ -120,16 +125,30 @@
     catch (err) { if (err.message !== 'Session ended') toast(err.message, true); }
   }
 
+  // Stage counts double as quick filters
   async function loadStats() {
     const res = await api('/api/requests/stats/summary');
     const box = $('stats');
     box.replaceChildren();
-    [['total', 'Total'], ['new', 'New'], ['in_review', 'In review'], ['plan_sent', 'Plan sent'], ['paid', 'Paid'], ['closed', 'Closed']]
-      .forEach(([key, label]) => {
-        box.appendChild(el('div', { class: 'stat' },
-          el('div', { class: 'stat-num', text: String(res.data[key] != null ? res.data[key] : 0) }),
-          el('div', { class: 'stat-label', text: label })));
+    const make = (key, label, value) => {
+      const active = $('filter-status').value === key;
+      const card = el('button', {
+        class: 'stat' + (active ? ' active' : ''),
+        attrs: { type: 'button', 'aria-pressed': active ? 'true' : 'false' }
+      },
+        el('div', { class: 'stat-num', text: String(value) }),
+        el('div', { class: 'stat-label', text: label }));
+      card.addEventListener('click', () => {
+        $('filter-status').value = key;
+        state.page = 1;
+        refreshAll();
       });
+      return card;
+    };
+    box.appendChild(make('', 'Total', res.data.total));
+    Object.keys(STATUSES).forEach((k) => {
+      box.appendChild(make(k, STATUSES[k], res.data[k] != null ? res.data[k] : 0));
+    });
   }
 
   function badge(status) {
@@ -139,8 +158,8 @@
   async function loadList() {
     const params = new URLSearchParams({ page: String(state.page), limit: '20' });
     if ($('filter-status').value) params.set('status', $('filter-status').value);
-    if ($('filter-type').value) params.set('type', $('filter-type').value);
     if ($('filter-category').value) params.set('category', $('filter-category').value);
+    if ($('filter-type').value) params.set('type', $('filter-type').value);
     if ($('q').value.trim()) params.set('q', $('q').value.trim());
 
     const res = await api('/api/requests?' + params.toString());
@@ -151,11 +170,12 @@
     $('empty').hidden = res.data.length > 0;
 
     res.data.forEach((r) => {
+      const sub = [r.funder, r.fastTrack ? 'Fast-tracked' : ''].filter(Boolean).join(' · ');
       const tr = el('tr', { attrs: { tabindex: '0' } },
         el('td', { text: fmtDate(r.createdAt) }),
-        el('td', {}, el('strong', { text: r.organisation }), el('div', { class: 'sub', text: r.funder || '' })),
+        el('td', {}, el('strong', { text: r.organisation }), el('div', { class: 'sub', text: sub })),
         el('td', {}, el('div', { text: r.contactName }), el('div', { class: 'sub', text: r.email })),
-        el('td', { text: TYPES[r.type] || r.type }),
+        el('td', {}, el('div', { text: TYPES[r.type] || r.type }), el('div', { class: 'sub', text: CATEGORIES[r.category] || '' })),
         el('td', {}, badge(r.status)));
       tr.addEventListener('click', () => openDetail(r._id));
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') openDetail(r._id); });
@@ -213,8 +233,8 @@
     body.replaceChildren();
     $('d-title').textContent = r.organisation;
 
-    // Status
-    const statusBox = el('div', { class: 'f' }, el('div', { class: 'f-label', text: 'Status' }));
+    // Stage
+    const statusBox = el('div', { class: 'f' }, el('div', { class: 'f-label', text: 'Stage' }));
     if (canEdit()) {
       const sel = el('select', { class: 'status-select' });
       Object.entries(STATUSES).forEach(([v, l]) => {
@@ -227,7 +247,7 @@
         try {
           await api(`/api/requests/${r._id}`, { method: 'PATCH', body: JSON.stringify({ status: sel.value }) });
           r.status = sel.value;
-          toast('Status updated');
+          toast('Stage updated');
           refreshAll();
         } catch (err) {
           sel.value = r.status;
@@ -242,6 +262,31 @@
     }
     body.appendChild(statusBox);
 
+    // Fast-track: the readiness check is waived
+    if (canEdit()) {
+      const ft = el('input', { attrs: { type: 'checkbox', id: 'd-fast' } });
+      ft.checked = !!r.fastTrack;
+      ft.addEventListener('change', async () => {
+        ft.disabled = true;
+        try {
+          await api(`/api/requests/${r._id}`, { method: 'PATCH', body: JSON.stringify({ fastTrack: ft.checked }) });
+          r.fastTrack = ft.checked;
+          toast(ft.checked ? 'Marked as fast-tracked' : 'Fast-track removed');
+          refreshAll();
+        } catch (err) {
+          ft.checked = !!r.fastTrack;
+          if (err.message !== 'Session ended') toast(err.message, true);
+        } finally {
+          ft.disabled = false;
+        }
+      });
+      body.appendChild(el('div', { class: 'f' },
+        el('label', { class: 'check-inline', attrs: { for: 'd-fast' } },
+          ft, el('span', { text: 'Fast-tracked: readiness check waived' }))));
+    } else if (r.fastTrack) {
+      body.appendChild(row('Fast-tracked', 'Yes, readiness check waived'));
+    }
+
     // Contact
     const emailA = el('a', { text: r.email });
     emailA.href = 'mailto:' + r.email;
@@ -255,7 +300,8 @@
       body.appendChild(row('Phone', phoneBox));
     }
 
-    body.appendChild(row('Type', TYPES[r.type] || r.type));
+    body.appendChild(row('Service', TYPES[r.type] || r.type));
+    body.appendChild(row('Category', CATEGORIES[r.category] || r.category));
     body.appendChild(row('Sector', r.sector));
     body.appendChild(row('Location', r.location));
     body.appendChild(row('Funder', r.funder));
@@ -272,11 +318,14 @@
         body.appendChild(row(PROFILE_LABELS[key], PROFILE_VALUES[p[key]] || String(p[key])));
       }
     });
+
+    // Answers specific to the service
     (r.details || []).forEach((d) => {
       body.appendChild(el('div', { class: 'f' },
         el('div', { class: 'f-label', text: d.label }),
         el('div', { class: 'f-value pre', text: d.value })));
     });
+
     if (r.message) {
       body.appendChild(el('div', { class: 'f' },
         el('div', { class: 'f-label', text: 'Message' }),
@@ -370,9 +419,9 @@
 
   $('logout').addEventListener('click', () => signOut(''));
   $('refresh').addEventListener('click', refreshAll);
-  $('filter-status').addEventListener('change', () => { state.page = 1; refreshAll(); });
-  $('filter-type').addEventListener('change', () => { state.page = 1; refreshAll(); });
-  $('filter-category').addEventListener('change', () => { state.page = 1; refreshAll(); });
+  ['filter-status', 'filter-category', 'filter-type'].forEach((id) => {
+    $(id).addEventListener('change', () => { state.page = 1; refreshAll(); });
+  });
   $('q').addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { state.page = 1; refreshAll(); }, 350);
