@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" role="img" aria-labelledby="title desc">
+  <title id="title">Jhymtech Solutions combined logo</title>
+  <desc id="desc">The standalone J mark with a gold dot, paired with the jhymtech solutions wordmark.</desc>
+  <text x="10" y="116" fill="#29245D" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-style="italic" font-weight="700">J</text>
+  <circle cx="125" cy="105" r="11" fill="#C5A36B"/>
+  <path d="M164 22v106" stroke="#C5A36B" stroke-width="1.5"/>
+  <text x="198" y="90" fill="#29245D" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="600" letter-spacing="-3">jhymtech</text>
+  <text x="292" y="132" fill="#C5A36B" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" letter-spacing="16">solutions</text>
+</svg>

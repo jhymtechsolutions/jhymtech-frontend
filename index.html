@@ -1,360 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Jhymtech Solutions — Custom websites, SEO, and digital presence for Nigerian NGOs, SMEs, and professional firms. Fixed pricing. No surprises." />
-  <meta name="keywords" content="web design Nigeria, digital agency Nigeria, website design Kano, NGO website Nigeria, SEO Nigeria" />
-  <meta property="og:title" content="Jhymtech Solutions — Web & Digital Presence Services" />
-  <meta property="og:description" content="Custom coded websites, SEO, and digital presence for Nigerian organisations. Fixed pricing. No surprises." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jhymtechsolutions.github.io/jhymtech-frontend/" />
-  <title>Jhymtech Solutions — Web & Digital Presence Services</title>
-
-  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/responsive.css" />
-  <link rel="stylesheet" href="assets/css/home-redesign.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#29245d">
+  <meta name="theme-color" content="#29245d">
+  <meta name="description" content="Jhymtech Solutions brings together digital solutions, software development, AI and automation, business advisory, NGO and development support, and digital learning.">
+  <meta property="og:title" content="Jhymtech Solutions — Technology. Strategy. Impact.">
+  <meta property="og:description" content="Technology, business and development solutions for organisations ready to move forward.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jhymtechsolutions.github.io/jhymtech-frontend/">
+  <title>Jhymtech Solutions — Technology. Strategy. Impact.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/images/jhymtech-mark.svg">
+  <link rel="apple-touch-icon" href="assets/images/jhymtech-mark.svg">
+  <link rel="stylesheet" href="assets/css/jhymtech-homepage-v2.css">
 </head>
 <body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5M10 10h4v4h-4z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10v-8"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v5c4 3 8 3 12 0v-5m4-3v6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 20 9-9-8-8-9 9-1 9 9-1Zm-6-6 8 8"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 14c-2 1-3 4-3 7 3 0 6-1 7-3m-4-4 5 5m-1-8 8 8c4-4 6-10 5-17-7-1-13 1-17 5Zm8-1a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Zm7 13 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
 
-  <!-- ── NAVIGATION ─────────────────────────── -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="navbar-logo" aria-label="Jhymtech Solutions home">
-        <span class="j">J</span>HYMTECH SOLUTIONS
+  <div class="announcement-bar"><span class="announcement-dot"></span> Technology, business and development solutions — built around your goals. <a href="#solutions">Explore our capabilities <svg><use href="#i-arrow"/></svg></a></div>
+  <header class="site-header" id="top">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Jhymtech Solutions home">
+        <span class="brand-mark">J<span>.</span></span>
+        <span class="brand-name">jhymtech<small>solutions</small></span>
       </a>
-
-      <ul class="navbar-links" id="navbar-links">
-        <li><a href="pages/services.html">Services</a></li>
-        <li><a href="pages/business-development.html">Business Development</a></li>
-        <li><a href="pages/portfolio.html">Work</a></li>
-        <li><a href="pages/pricing.html">Pricing</a></li>
-        <li><a href="pages/about.html">About</a></li>
-        <li><a href="pages/blog.html">Blog</a></li>
-        <li><a href="pages/contact.html">Contact</a></li>
-        <li class="nav-mobile-cta"><a href="pages/contact.html" class="btn btn-primary">Book a call</a></li>
-      </ul>
-
-      <div class="navbar-cta">
-        <a href="pages/contact.html" class="btn btn-primary">Book a call</a>
-      </div>
-
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-links">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ── HERO ───────────────────────────────── -->
-  <section class="hero">
-    <div class="container">
-
-      <div class="hero-content">
-        <span class="hero-badge">Nigerian Digital Agency</span>
-        <h1 class="hero-title">
-          We build websites that<br>
-          <span class="accent">win clients</span> for you
-        </h1>
-        <p class="hero-desc">
-          Custom coded sites, SEO, and digital presence management
-          for Nigerian NGOs, SMEs, and professional firms.
-          Fixed pricing. No surprises.
-        </p>
-        <div class="hero-buttons">
-          <a href="pages/contact.html" class="btn btn-primary">Book free discovery call</a>
-          <a href="pages/portfolio.html" class="btn btn-outline">View our work</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="hero-stat-num">48hrs</div>
-            <div class="hero-stat-label">to project start</div>
-          </div>
-          <div class="hero-divider"></div>
-          <div>
-            <div class="hero-stat-num">100%</div>
-            <div class="hero-stat-label">you own the code</div>
-          </div>
-          <div class="hero-divider"></div>
-          <div>
-            <div class="hero-stat-num">4×</div>
-            <div class="hero-stat-label">sectors served</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#solutions">Solutions</a>
+        <a href="#business">Business Development</a>
+        <a href="#portfolio">Our Portfolio</a>
+        <div class="nav-dropdown">
+          <button class="nav-drop-trigger" type="button" aria-expanded="false">Who We Are <svg><use href="#i-chevron"/></svg></button>
+          <div class="dropdown-panel">
+            <a href="#who"><strong>Our Story</strong><span>Purpose, values and expertise</span></a>
+            <a href="#process"><strong>How We Work</strong><span>From discovery to delivery</span></a>
+            <a href="#why"><strong>Why Jhymtech</strong><span>What makes our approach different</span></a>
           </div>
         </div>
-      </div>
-
-      <!-- Browser Mockup (demo project) -->
-      <div class="browser-mockup" aria-label="Example website preview">
-        <div class="browser-bar">
-          <div class="browser-dots">
-            <div class="browser-dot red"></div>
-            <div class="browser-dot amber"></div>
-            <div class="browser-dot green"></div>
-          </div>
-          <div class="browser-url">
-            <div class="browser-url-dot"></div>
-            <span class="browser-url-text">noorhealth.ng</span>
-          </div>
-        </div>
-        <div class="browser-content">
-          <div style="background:var(--navy);border-radius:6px;padding:0.7rem 0.8rem;margin-bottom:0.6rem;display:flex;justify-content:space-between;align-items:center;">
-            <span style="color:var(--teal);font-weight:800;font-size:0.8rem;">NOOR HEALTH</span>
-            <div style="display:flex;gap:0.7rem;">
-              <span style="color:rgba(255,255,255,0.4);font-size:0.55rem;">About</span>
-              <span style="color:rgba(255,255,255,0.4);font-size:0.55rem;">Programmes</span>
-              <span style="color:rgba(255,255,255,0.4);font-size:0.55rem;">Donate</span>
-            </div>
-          </div>
-
-          <div style="background:var(--light);border-radius:6px;padding:0.9rem;margin-bottom:0.6rem;border:1px solid var(--border);">
-            <div style="color:var(--teal);font-size:0.5rem;font-weight:700;margin-bottom:0.3rem;letter-spacing:0.5px;">HEALTH NGO · KANO STATE</div>
-            <div style="color:var(--navy);font-weight:800;font-size:0.85rem;margin-bottom:0.3rem;line-height:1.3;">Improving health outcomes<br>across northern Nigeria</div>
-            <div style="color:var(--mid);font-size:0.55rem;margin-bottom:0.65rem;">WASH · Maternal health · Community outreach</div>
-            <div style="display:inline-block;background:var(--navy);color:white;font-size:0.55rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:4px;">Our programmes</div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.4rem;margin-bottom:0.5rem;">
-            <div style="background:var(--light);border-radius:5px;padding:0.5rem;text-align:center;border:1px solid var(--border);">
-              <div style="color:var(--navy);font-weight:800;font-size:0.7rem;">12k+</div>
-              <div style="color:var(--mid);font-size:0.48rem;">beneficiaries</div>
-            </div>
-            <div style="background:var(--light);border-radius:5px;padding:0.5rem;text-align:center;border:1px solid var(--border);">
-              <div style="color:var(--navy);font-weight:800;font-size:0.7rem;">8 LGAs</div>
-              <div style="color:var(--mid);font-size:0.48rem;">coverage</div>
-            </div>
-            <div style="background:var(--light);border-radius:5px;padding:0.5rem;text-align:center;border:1px solid var(--border);">
-              <div style="color:var(--navy);font-weight:800;font-size:0.7rem;">2019</div>
-              <div style="color:var(--mid);font-size:0.48rem;">founded</div>
-            </div>
-          </div>
-
-          <div style="background:var(--light);border-radius:5px;padding:0.5rem;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);">
-            <span style="color:var(--mid);font-size:0.52rem;">Latest report — Q3 2025</span>
-            <span style="color:var(--teal);font-size:0.52rem;font-weight:600;">Download PDF</span>
-          </div>
-
-          <div style="text-align:center;margin-top:0.6rem;">
-            <span style="color:#8A94A0;font-size:0.6rem;">Demo project · designed by Jhymtech Solutions</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── TRUST STRIP ─────────────────────────── -->
-  <div class="trust-strip">
-    <div class="container">
-      <span class="trust-item">✓ Fixed pricing</span>
-      <span class="trust-item">✓ You own everything we build</span>
-      <span class="trust-item">✓ 50% deposit, balance on delivery</span>
-      <span class="trust-item">✓ Plain-language communication</span>
-    </div>
-  </div>
-
-  <!-- ── SERVICES ────────────────────────────── -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">What We Do</span>
-        <h2>Services built for Nigerian organisations</h2>
-        <p>From first website to full digital presence — we handle everything.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🖥️</div>
-          <h3>Website Design</h3>
-          <p>Custom coded, mobile-first, SEO-ready sites that you own completely.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">🔍</div>
-          <h3>SEO &amp; Content</h3>
-          <p>Rank on Google, attract the right visitors, and convert them into clients.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">📍</div>
-          <h3>Digital Presence</h3>
-          <p>Google Business, directories, social profiles — all set up and consistent.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">🎨</div>
-          <h3>Branding</h3>
-          <p>Logo, brand kit, and social templates that make you look the part.</p>
-        </div>
-      </div>
-
-      <div class="text-center mt-3">
-        <a href="pages/services.html" class="btn btn-outline">See all services</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PORTFOLIO ───────────────────────────── -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Our Work</span>
-        <h2>Selected projects</h2>
-        <p>One demo project and two platforms we built ourselves.</p>
-      </div>
-
-      <div class="portfolio-grid">
-        <div class="portfolio-card">
-          <div class="portfolio-card-header" style="background:var(--navy);">
-            <span class="portfolio-card-sector" style="color:var(--teal);">Health NGO</span>
-            <div>
-              <div class="portfolio-card-title">Noor Health Initiative</div>
-              <div class="portfolio-card-url">Demo project</div>
-            </div>
-          </div>
-          <div class="portfolio-card-body">
-            <p class="portfolio-card-desc">10-page donor-facing website, SEO setup, Google Business profile and branded social media.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">Website</span>
-              <span class="portfolio-tag">SEO</span>
-              <span class="portfolio-tag">Branding</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card">
-          <div class="portfolio-card-header" style="background:#0a3d2e;">
-            <span class="portfolio-card-sector" style="color:#4ade80;">Real Estate</span>
-            <div>
-              <div class="portfolio-card-title">Baytna Properties</div>
-              <div class="portfolio-card-url">Our own platform</div>
-            </div>
-          </div>
-          <div class="portfolio-card-body">
-            <p class="portfolio-card-desc">E-commerce listing platform, agent portal, property search and AI-powered listing management.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">Platform</span>
-              <span class="portfolio-tag">Portal</span>
-              <span class="portfolio-tag">AI</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card">
-          <div class="portfolio-card-header" style="background:#1a0a3d;">
-            <span class="portfolio-card-sector" style="color:#a78bfa;">Education</span>
-            <div>
-              <div class="portfolio-card-title">CADRILA Academy</div>
-              <div class="portfolio-card-url">Our own platform</div>
-            </div>
-          </div>
-          <div class="portfolio-card-body">
-            <p class="portfolio-card-desc">Digital learning campus, learner identity engine, portfolio builder and AI-powered content delivery.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">Platform</span>
-              <span class="portfolio-tag">EdTech</span>
-              <span class="portfolio-tag">AI</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-3">
-        <a href="pages/portfolio.html" class="btn btn-outline">View all projects</a>
-      </div>
-    </div>
-  </section>
-
-    <!-- ── BUSINESS DEVELOPMENT TEASER ─────────── -->
-  <section class="cta-section">
-    <div class="container">
-      <span class="section-label">Business Development</span>
-      <h2>Applying for a grant? Know if you're ready first.</h2>
-      <p>Our Funding Readiness Check shows where you stand against a call for proposals, before you spend weeks writing.</p>
-      <div class="cta-buttons">
-        <a href="pages/business-development.html#request" class="btn btn-teal">Request a free check</a>
-        <a href="pages/business-development.html" class="btn btn-outline-white">How it works</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PROCESS ─────────────────────────────── -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">The Process</span>
-        <h2>How it works</h2>
-        <p>Five steps from first conversation to live website.</p>
-      </div>
-      <div class="process-grid">
-        <div class="process-step">
-          <div class="process-number inactive">01</div>
-          <h4>Discovery call</h4>
-          <p>Free, 30 mins</p>
-        </div>
-        <div class="process-step">
-          <div class="process-number inactive">02</div>
-          <h4>Proposal &amp; quote</h4>
-          <p>Fixed price agreed</p>
-        </div>
-        <div class="process-step">
-          <div class="process-number active">03</div>
-          <h4>Deposit &amp; kickoff</h4>
-          <p>Start in 48hrs</p>
-        </div>
-        <div class="process-step">
-          <div class="process-number inactive">04</div>
-          <h4>Build &amp; review</h4>
-          <p>Your feedback</p>
-        </div>
-        <div class="process-step">
-          <div class="process-number inactive">05</div>
-          <h4>Launch &amp; handover</h4>
-          <p>You own it all</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CTA ────────────────────────────────── -->
-  <section class="cta-section">
-    <div class="container">
-      <span class="section-label">Let's Talk</span>
-      <h2>Ready to build your digital presence?</h2>
-      <p>Free 30-minute discovery call — no commitment, no jargon.</p>
-      <div class="cta-buttons">
-        <a href="pages/contact.html" class="btn btn-teal">Book a free call</a>
-        <a href="https://wa.me/2349092846548" class="btn btn-whatsapp" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ─────────────────────────────── -->
-  <footer class="footer">
-    <div class="container">
-      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-        <span class="footer-brand"><span class="j">J</span>HYMTECH SOLUTIONS</span>
-        <span class="footer-copy">© 2026 Jhymtech Solutions</span>
-      </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="pages/services.html">Services</a>
-        <a href="pages/pricing.html">Pricing</a>
+        <a href="#knowledge">Knowledge Centre</a>
         <a href="pages/contact.html">Contact</a>
-        <a href="https://wa.me/2349092846548" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://linkedin.com/company/jhymtechsolutions" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
+      <div class="nav-actions">
+        <button class="portal-link" type="button" data-open="portalModal">Client Portal <span class="portal-dot"></span></button>
+        <button class="button button-gold button-small" type="button" data-open="projectModal">Start a Project <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
     </div>
+    <div class="mobile-nav" hidden>
+      <a href="#solutions">Solutions</a><a href="#business">Business Development</a><a href="#portfolio">Our Portfolio</a><a href="#who">Who We Are</a><a href="#process">How We Work</a><a href="#knowledge">Knowledge Centre</a><a href="pages/contact.html">Contact</a>
+      <button type="button" data-open="portalModal" class="button button-outline">Client Portal</button>
+      <button type="button" data-open="projectModal" class="button button-gold">Start a Project</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Technology <i>·</i> Strategy <i>·</i> Development Impact</div>
+        <h1>Ideas deserve<br>to become <em>impact.</em></h1>
+        <p class="hero-lede">We shape intelligent digital solutions, business systems and development support that help organisations move from ambition to meaningful progress.</p>
+        <div class="hero-actions"><button class="button button-indigo" data-scroll="#solutions">Explore our solutions <svg><use href="#i-arrow"/></svg></button><button class="text-link" data-open="projectModal">Tell us what you're building <svg><use href="#i-arrow"/></svg></button></div>
+        <div class="hero-proof"><div class="proof-seal"><svg><use href="#i-shield"/></svg></div><div><strong>Thoughtful by design. Practical by nature.</strong><span>Technology and advisory shaped around real organisational needs.</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Illustrative digital product interface showcase">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-note note-top"><span class="note-icon"><svg><use href="#i-spark"/></svg></span><span><b>Designed around you</b><small>Not one-size-fits-all</small></span></div>
+        <div class="device-desktop">
+          <div class="device-top"><span class="device-brand"><i>J</i> JHYMTECH</span><span class="device-pill">Workspace preview</span><span class="device-avatar">JS</span></div>
+          <div class="dash-body">
+            <aside class="dash-side"><b class="side-active">Overview</b><span>Projects</span><span>Insights</span><span>Documents</span><span>Support</span><div class="side-bottom">JHYMTECH<br><small>Client workspace</small></div></aside>
+            <div class="dash-main"><div class="dash-welcome"><div><small>YOUR DIGITAL WORKSPACE</small><b>Good morning.</b><span>One connected view of your work.</span></div><span class="dash-date">Workspace · Preview</span></div>
+              <div class="dash-metrics"><div><small>PROJECTS</small><b>03</b><i>Illustrative</i></div><div><small>UPDATES</small><b>08</b><i>Illustrative</i></div><div><small>FILES</small><b>12</b><i>Illustrative</i></div></div>
+              <div class="dash-lower"><div class="dash-chart"><div class="chart-head"><b>Project activity</b><span>Sample view</span></div><svg viewBox="0 0 320 95" role="img" aria-label="Decorative project activity chart"><path d="M5 75 C32 65 40 70 62 55 S95 62 119 42 S150 49 174 30 S205 40 226 24 S264 30 315 8" fill="none" stroke="#b18b50" stroke-width="3" stroke-linecap="round"/><path d="M5 75 C32 65 40 70 62 55 S95 62 119 42 S150 49 174 30 S205 40 226 24 S264 30 315 8 L315 95 L5 95Z" fill="url(#chartFill)" opacity=".55"/><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c5a36b"/><stop offset="1" stop-color="#c5a36b" stop-opacity="0"/></linearGradient></defs></svg><div class="chart-axis"><span>Discovery</span><span>Design</span><span>Delivery</span></div></div><div class="dash-task"><span class="task-kicker">NEXT STEP</span><b>Review the direction</b><p>Keep decisions and updates in one place.</p><span class="task-arrow">↗</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="device-phone"><div class="phone-camera"></div><div class="phone-screen"><div class="phone-brand">J<span>.</span></div><small>YOUR NEXT STEP</small><b>Make the<br>complex feel<br><em>clear.</em></b><div class="phone-lines"><i></i><i></i><i></i></div><span class="phone-button">Explore <svg><use href="#i-arrow"/></svg></span></div></div>
+        <div class="hero-note note-bottom"><span class="note-index">01</span><span><b>One connected partner</b><small>Digital, advisory and learning</small></span></div>
+        <div class="hero-caption">A considered approach to digital progress <span>— 01 / 04</span></div>
+      </div>
+    </section>
+
+    <section class="capability-ribbon" aria-label="Jhymtech capabilities">
+      <div class="ribbon-intro">What we bring together</div>
+      <div class="ribbon-item"><svg><use href="#i-code"/></svg><span>Digital<br>solutions</span></div>
+      <div class="ribbon-item"><svg><use href="#i-layers"/></svg><span>Software<br>development</span></div>
+      <div class="ribbon-item"><svg><use href="#i-cpu"/></svg><span>AI &<br>automation</span></div>
+      <div class="ribbon-item"><svg><use href="#i-people"/></svg><span>Development<br>support</span></div>
+      <div class="ribbon-item"><svg><use href="#i-cap"/></svg><span>Digital<br>learning</span></div>
+    </section>
+
+    <section class="intro-section section-shell" id="who">
+      <div class="section-kicker">01 / Who we are</div>
+      <div class="intro-grid">
+        <h2>We bring the<br><em>pieces together.</em></h2>
+        <div class="intro-copy"><p class="large-copy">Jhymtech Solutions sits at the intersection of technology, business and development.</p><p>We work with organisations to understand the challenge behind the brief, identify what will make a difference and create solutions that are useful long after launch.</p><a class="underlined-link" href="#process">Discover how we work <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="intro-bottom"><div class="intro-statement">Clear thinking.<br><span>Purposeful execution.</span></div><div class="intro-values"><div><b>01</b><strong>Understand first</strong><span>Start with context, not assumptions.</span></div><div><b>02</b><strong>Build with purpose</strong><span>Choose the right solution for the need.</span></div><div><b>03</b><strong>Stay accountable</strong><span>Keep delivery transparent and collaborative.</span></div></div></div>
+    </section>
+
+    <section class="why-section" id="why">
+      <div class="section-shell">
+        <div class="section-heading-row"><div><div class="section-kicker">02 / The Jhymtech difference</div><h2>Good work starts with<br><em>the right principles.</em></h2></div><p>We combine technical capability with a practical understanding of organisations, people and the environments they operate in.</p></div>
+        <div class="benefit-grid">
+          <article class="benefit-card"><span class="benefit-icon"><svg><use href="#i-layers"/></svg></span><b>01</b><h3>Integrated thinking</h3><p>Technology and advisory considered together, so the solution addresses the bigger picture.</p></article>
+          <article class="benefit-card"><span class="benefit-icon"><svg><use href="#i-search"/></svg></span><b>02</b><h3>Context before code</h3><p>We take time to understand your users, workflows, constraints and objectives.</p></article>
+          <article class="benefit-card featured"><span class="benefit-icon"><svg><use href="#i-spark"/></svg></span><b>03</b><h3>Practical innovation</h3><p>Modern tools and ideas are valuable when they solve a real problem and create lasting utility.</p><span class="featured-mark">Our philosophy</span></article>
+          <article class="benefit-card"><span class="benefit-icon"><svg><use href="#i-shield"/></svg></span><b>04</b><h3>Transparent delivery</h3><p>Clear scope, visible decisions and communication throughout the engagement.</p></article>
+          <article class="benefit-card"><span class="benefit-icon"><svg><use href="#i-people"/></svg></span><b>05</b><h3>Sector awareness</h3><p>Solutions shaped with the realities of businesses, institutions and development organisations in mind.</p></article>
+          <article class="benefit-card"><span class="benefit-icon"><svg><use href="#i-rocket"/></svg></span><b>06</b><h3>Beyond launch</h3><p>We plan for handover, adoption, support and the next stage of improvement.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solutions-section section-shell" id="solutions">
+      <div class="section-heading-row solutions-heading"><div><div class="section-kicker">03 / Our solutions</div><h2>Capability for the<br><em>work ahead.</em></h2></div><div class="heading-side"><p>Explore the ways we help organisations design, strengthen and deliver.</p><a class="underlined-link" href="#project-cta">Discuss a requirement <svg><use href="#i-arrow"/></svg></a></div></div>
+      <div class="solution-grid">
+        <a class="solution-card solution-card-large" href="#project-cta" data-service="Digital Solutions"><div class="solution-top"><span>01</span><svg><use href="#i-code"/></svg></div><div><h3>Digital Solutions</h3><p>Websites, digital platforms, portals and e-commerce experiences that make your organisation easier to access and engage.</p><span class="card-link">Explore capability <svg><use href="#i-arrow"/></svg></span></div><div class="solution-art art-browser"><div class="art-bar"><i></i><i></i><i></i></div><div class="art-layout"><span></span><div><b></b><b></b><b></b><i></i></div></div></div></a>
+        <a class="solution-card" href="#project-cta" data-service="Software Development"><div class="solution-top"><span>02</span><svg><use href="#i-layers"/></svg></div><h3>Software Development</h3><p>Custom applications, business systems, database solutions and integrations tailored to your operations.</p><span class="card-link">Explore capability <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="solution-card solution-card-feature" href="#project-cta" data-service="AI & Automation"><div class="solution-top"><span>03</span><svg><use href="#i-cpu"/></svg></div><h3>AI & Automation</h3><p>Intelligent workflows and AI-enabled tools that reduce repetitive work and support better decisions.</p><span class="card-link">Explore capability <svg><use href="#i-arrow"/></svg></span><div class="ai-orbit"><span>AI</span><i></i><i></i><i></i></div></a>
+        <a class="solution-card" href="#project-cta" data-service="NGO & Development Support"><div class="solution-top"><span>04</span><svg><use href="#i-people"/></svg></div><h3>NGO & Development Support</h3><p>Project design, proposal development, M&E frameworks and institutional capacity support.</p><span class="card-link">Explore capability <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="solution-card" href="#project-cta" data-service="Business Advisory"><div class="solution-top"><span>05</span><svg><use href="#i-chart"/></svg></div><h3>Business Advisory</h3><p>Business planning, strategic direction and organisational development for sustainable growth.</p><span class="card-link">Explore capability <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="solution-card" href="#project-cta" data-service="Digital Learning"><div class="solution-top"><span>06</span><svg><use href="#i-cap"/></svg></div><h3>Digital Learning</h3><p>Learning management systems, virtual academies and digital capacity-building experiences.</p><span class="card-link">Explore capability <svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="industry-section">
+      <div class="section-shell industry-shell">
+        <div class="section-kicker light-kicker">04 / Who we work with</div>
+        <div class="industry-head"><h2>Different contexts.<br><em>Relevant solutions.</em></h2><p>Select an organisation type to see how our capabilities can be brought together around its needs.</p></div>
+        <div class="industry-layout">
+          <div class="industry-tabs" role="tablist" aria-label="Organisation types">
+            <button class="industry-tab active" role="tab" aria-selected="true" data-industry="ngo"><span>01</span><b>NGOs & development organisations</b><svg><use href="#i-arrow"/></svg></button>
+            <button class="industry-tab" role="tab" aria-selected="false" data-industry="sme"><span>02</span><b>SMEs & entrepreneurs</b><svg><use href="#i-arrow"/></svg></button>
+            <button class="industry-tab" role="tab" aria-selected="false" data-industry="corporate"><span>03</span><b>Corporate & professional firms</b><svg><use href="#i-arrow"/></svg></button>
+            <button class="industry-tab" role="tab" aria-selected="false" data-industry="education"><span>04</span><b>Education & institutions</b><svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="industry-detail" role="tabpanel" aria-live="polite"><div class="industry-detail-kicker">A considered starting point</div><div class="industry-detail-number">01 <span>/ 04</span></div><h3 id="industryTitle">For organisations creating development impact.</h3><p id="industryText">Digital presence, project design, results frameworks and institutional support can work together to strengthen delivery and communicate impact.</p><div class="industry-chips" id="industryChips"><span>Digital presence</span><span>Project development</span><span>M&E support</span></div><button class="button button-sand" data-open="projectModal" data-service="NGO & Development Support">Explore a solution <svg><use href="#i-arrow"/></svg></button><div class="industry-watermark">J.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section section-shell" id="process">
+      <div class="section-heading-row"><div><div class="section-kicker">05 / How we work</div><h2>A process designed<br>to <em>move with purpose.</em></h2></div><p>Good outcomes rarely happen by accident. We create the conditions for clear decisions, thoughtful execution and confident handover.</p></div>
+      <div class="process-experience">
+        <div class="process-steps" role="tablist" aria-label="Project delivery stages">
+          <button class="process-step active" role="tab" aria-selected="true" data-step="0"><span>01</span><b>Discover</b><small>Understand the need</small></button>
+          <button class="process-step" role="tab" aria-selected="false" data-step="1"><span>02</span><b>Strategise</b><small>Set the direction</small></button>
+          <button class="process-step" role="tab" aria-selected="false" data-step="2"><span>03</span><b>Design</b><small>Shape the experience</small></button>
+          <button class="process-step" role="tab" aria-selected="false" data-step="3"><span>04</span><b>Develop</b><small>Build and integrate</small></button>
+          <button class="process-step" role="tab" aria-selected="false" data-step="4"><span>05</span><b>Validate</b><small>Test and refine</small></button>
+          <button class="process-step" role="tab" aria-selected="false" data-step="5"><span>06</span><b>Deliver</b><small>Launch and hand over</small></button>
+          <button class="process-step" role="tab" aria-selected="false" data-step="6"><span>07</span><b>Support</b><small>Keep improving</small></button>
+        </div>
+        <div class="process-detail" role="tabpanel" aria-live="polite"><div class="process-detail-icon"><svg id="processIcon"><use href="#i-search"/></svg></div><div class="process-detail-copy"><span id="processEyebrow">STAGE 01 / 07</span><h3 id="processTitle">Discover what matters.</h3><p id="processText">We listen, ask the right questions and examine the context around your brief. Together, we clarify the challenge, the people affected and what a successful outcome should look like.</p><div class="process-output"><b>At this stage:</b> <span id="processOutput">A shared understanding of the need and agreed next steps.</span></div></div><div class="process-controls"><button type="button" class="circle-control" id="processPrev" aria-label="Previous stage">←</button><button type="button" class="circle-control" id="processNext" aria-label="Next stage">→</button></div></div>
+      </div>
+      <div class="process-footnote"><span>Collaborative at every stage</span><span>Scope and sequence are adapted to the engagement</span></div>
+    </section>
+
+    <section class="portfolio-section" id="portfolio">
+      <div class="section-shell">
+        <div class="section-heading-row portfolio-heading"><div><div class="section-kicker">06 / Our portfolio</div><h2>Ideas made <em>tangible.</em></h2></div><div class="heading-side"><p>A window into our product thinking, platform development and problem-solving capabilities.</p><span class="portfolio-status-note">Selected proprietary platform showcases</span></div></div>
+        <div class="competency-band" aria-label="Jhymtech competency areas">
+          <div class="competency-intro"><span>CAPABILITY / 04</span><b>Competence that<br>connects the dots.</b></div>
+          <article><span>01</span><b>Research & strategy</b><small>Discovery, needs assessment, planning and solution definition.</small></article>
+          <article><span>02</span><b>Digital product design</b><small>Information architecture, user journeys and interface design.</small></article>
+          <article><span>03</span><b>Technology & systems</b><small>Web platforms, applications, databases and workflow logic.</small></article>
+          <article><span>04</span><b>Development practice</b><small>Project design, results frameworks and institutional support.</small></article>
+        </div>
+        <div class="portfolio-feature-grid">
+          <article class="project-feature project-baytnati"><div class="project-visual property-visual"><div class="property-window"><div class="mini-browser"><i></i><i></i><i></i><span>baytnati · property marketplace</span></div><div class="property-hero"><div><small>DISCOVER A PLACE TO CALL HOME</small><b>Find your<br>next address.</b><span>Buy · Rent · Shortlet</span></div><div class="house-illustration"><div class="house-roof"></div><div class="house-body"><i></i><i></i><b></b></div><div class="house-base"></div></div></div><div class="property-search"><span>⌕</span> Search location, property or keyword <b>Explore</b></div><div class="property-list"><i></i><i></i><i></i></div></div><div class="floating-mobile property-mobile"><div class="mobile-notch"></div><small>BAYTNATI</small><b>Explore<br>properties</b><div class="mobile-house"></div><i></i><i></i></div></div><div class="project-info"><div class="project-meta"><span>PRODUCT DEVELOPMENT</span><span class="project-number">01 / 02</span></div><h3>BAYTNATI</h3><p class="project-subtitle">Real estate digital marketplace</p><p>A platform concept and development journey focused on property discovery, listing experiences and connected marketplace functionality.</p><div class="project-tags"><span>Marketplace UX</span><span>Listing workflows</span><span>Admin tools</span></div><a href="#project-cta" class="underlined-link project-cta-link" data-project="BAYTNATI">Discuss a similar platform <svg><use href="#i-arrow"/></svg></a></div></article>
+          <article class="project-feature project-mahaz"><div class="project-visual grocery-visual"><div class="grocery-window"><div class="mini-browser"><i></i><i></i><i></i><span>mahaz staple ventures · online marketplace</span></div><div class="grocery-nav"><b>MAHAZ<span>.</span></b><small>Groceries&nbsp;&nbsp; Staples&nbsp;&nbsp; Household</small><i>⌕</i></div><div class="grocery-copy"><small>YOUR EVERYDAY ESSENTIALS</small><b>Staples made<br>easy to shop.</b><span>Explore a thoughtfully arranged grocery catalogue.</span></div><div class="grocery-products"><div><i class="product-bag"></i><b>Grains</b><small>View range</small></div><div><i class="product-pasta"></i><b>Pantry</b><small>View range</small></div><div><i class="product-bottle"></i><b>Essentials</b><small>View range</small></div></div></div><div class="floating-mobile grocery-mobile"><div class="mobile-notch"></div><small>MAHAZ</small><b>Shop your<br>staples.</b><div class="mobile-grocery-items"><i></i><i></i><i></i></div><span>Browse catalogue →</span></div></div><div class="project-info"><div class="project-meta"><span>PRODUCT DEVELOPMENT</span><span class="project-number">02 / 02</span></div><h3>MAHAZ</h3><p class="project-subtitle">Digital grocery commerce platform</p><p>A commerce platform initiative bringing product discovery, customer accounts, inventory and fulfilment workflows into one experience.</p><div class="project-tags"><span>Digital commerce</span><span>Inventory concepts</span><span>Order workflows</span></div><a href="#project-cta" class="underlined-link project-cta-link" data-project="MAHAZ">Discuss a similar platform <svg><use href="#i-arrow"/></svg></a></div></article>
+        </div>
+        <div class="portfolio-bottom"><p>More verified assignments and case studies will be added as the portfolio is curated.</p><button class="text-link" data-open="projectModal">Have a project in mind? <svg><use href="#i-arrow"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="business-section section-shell" id="business">
+      <div class="business-visual"><div class="business-paper paper-one"><small>ORGANISATIONAL DEVELOPMENT</small><b>From idea<br>to <em>impact.</em></b><span>Strategy · Design · Delivery</span></div><div class="business-paper paper-two"><div class="paper-mark">J.</div><small>PROJECT FRAMEWORK</small><b>Build a clearer path.</b><div class="framework-line"><i></i><i></i><i></i><i></i></div><div class="framework-labels"><span>Context</span><span>Outcomes</span><span>Measures</span></div></div><div class="business-seal"><svg><use href="#i-spark"/></svg></div></div>
+      <div class="business-copy"><div class="section-kicker">07 / Business development</div><h2>Strengthen the organisation.<br><em>Move the mission forward.</em></h2><p class="large-copy">Practical support for organisations shaping ideas into fundable, deliverable and measurable programmes.</p><p>We bring together project design, proposal development, strategic planning and monitoring and evaluation support to help organisations build clarity and readiness.</p><div class="business-links"><a href="#project-cta">Project and concept development <svg><use href="#i-arrow"/></svg></a><a href="#project-cta">Grant readiness and proposal support <svg><use href="#i-arrow"/></svg></a><a href="#project-cta">M&E frameworks and results planning <svg><use href="#i-arrow"/></svg></a><a href="#project-cta">Organisational capacity support <svg><use href="#i-arrow"/></svg></a></div><button class="button button-indigo" data-open="projectModal" data-service="NGO & Development Support">Explore business support <svg><use href="#i-arrow"/></svg></button></div>
+    </section>
+
+    <section class="engagement-section">
+      <div class="section-shell engagement-shell"><div class="section-kicker light-kicker">08 / Ways to work together</div><div class="engagement-head"><h2>One partner.<br><em>Different ways to begin.</em></h2><p>Whether you have a defined brief or need help clarifying the opportunity, we can shape an engagement around the work required.</p></div><div class="engagement-grid"><article><span>01</span><h3>Defined projects</h3><p>For a specific platform, system, website or advisory deliverable with an agreed scope.</p><button data-open="projectModal" data-engagement="Defined project">Discuss this <svg><use href="#i-arrow"/></svg></button></article><article class="engagement-highlight"><span>02</span><h3>Ongoing partnership</h3><p>For organisations that need continuous technical, strategic or operational support.</p><button data-open="projectModal" data-engagement="Ongoing partnership">Discuss this <svg><use href="#i-arrow"/></svg></button><small>BUILT AROUND CONTINUITY</small></article><article><span>03</span><h3>Advisory engagements</h3><p>For planning, organisational development, project design and specialist guidance.</p><button data-open="projectModal" data-engagement="Advisory engagement">Discuss this <svg><use href="#i-arrow"/></svg></button></article></div></div>
+    </section>
+
+    <section class="testimonials-section section-shell">
+      <div class="section-heading-row"><div><div class="section-kicker">09 / Client experience</div><h2>Good partnerships<br>leave a <em>lasting mark.</em></h2></div><p>We want this space to reflect the voices and experiences of the people and organisations we work with.</p></div>
+      <div class="testimonial-placeholder"><div class="quote-symbol">“</div><div><span class="placeholder-label">TESTIMONIALS / CURATED FEEDBACK</span><h3>Real experiences.<br><em>Shared with permission.</em></h3><p>Approved client feedback and partner references will be featured here as they are collected. We will only publish genuine testimonials with permission.</p></div><div class="testimonial-side"><span class="quote-line"></span><b>Trust is earned<br>through the work.</b><small>JHYMTECH SOLUTIONS</small></div></div>
+    </section>
+
+    <section class="knowledge-section" id="knowledge">
+      <div class="section-shell"><div class="section-heading-row"><div><div class="section-kicker">10 / Knowledge centre</div><h2>Useful thinking for<br><em>the work ahead.</em></h2></div><div class="knowledge-actions"><p>Ideas, guides and practical resources across technology, organisations and development.</p><label class="resource-search"><svg><use href="#i-search"/></svg><input id="resourceSearch" type="search" placeholder="Search resources" aria-label="Search resources"></label></div></div>
+        <div class="resource-filters" role="group" aria-label="Filter resources"><button class="filter-chip active" data-filter="all">All resources</button><button class="filter-chip" data-filter="technology">Technology</button><button class="filter-chip" data-filter="development">Development</button><button class="filter-chip" data-filter="business">Business</button></div>
+        <div class="resource-grid" id="resourceGrid">
+          <article class="resource-card" data-category="technology" data-search="digital transformation technology readiness guide"><div class="resource-art resource-art-one"><span>FIELD NOTE / 01</span><b>Make digital<br>work for you.</b><div class="art-circles"><i></i><i></i><i></i></div></div><div class="resource-meta"><span>TECHNOLOGY</span><span>GUIDE · SAMPLE TOPIC</span></div><h3>A practical starting point for digital transformation</h3><p>Questions to ask before choosing a tool, platform or technology partner.</p><button class="resource-open" data-resource="Digital transformation guide">Preview topic <svg><use href="#i-arrow"/></svg></button></article>
+          <article class="resource-card" data-category="development" data-search="ngo programme design results framework monitoring evaluation"><div class="resource-art resource-art-two"><span>FIELD NOTE / 02</span><b>Design for<br>measurable change.</b><div class="art-steps"><i>01</i><i>02</i><i>03</i></div></div><div class="resource-meta"><span>DEVELOPMENT</span><span>FRAMEWORK · SAMPLE TOPIC</span></div><h3>Connecting programme design to measurable results</h3><p>A resource concept on outcomes, indicators and practical monitoring frameworks.</p><button class="resource-open" data-resource="Results framework resource">Preview topic <svg><use href="#i-arrow"/></svg></button></article>
+          <article class="resource-card" data-category="business" data-search="business strategy organisational planning operations"><div class="resource-art resource-art-three"><span>FIELD NOTE / 03</span><b>Strategy into<br>daily practice.</b><div class="art-gridlines"></div></div><div class="resource-meta"><span>BUSINESS</span><span>INSIGHT · SAMPLE TOPIC</span></div><h3>Turning a business plan into an operating rhythm</h3><p>A proposed insight on priorities, ownership and execution discipline.</p><button class="resource-open" data-resource="Business planning insight">Preview topic <svg><use href="#i-arrow"/></svg></button></article>
+        </div><p class="resource-disclaimer">These are prototype resource concepts, not published articles. Final content will be added after editorial review.</p>
+      </div>
+    </section>
+
+    <section class="faq-section section-shell" id="faq">
+      <div class="faq-intro"><div class="section-kicker">11 / Frequently asked questions</div><h2>Let's clear a<br><em>few things up.</em></h2><p>Have another question? Start a conversation and tell us what you need.</p><button class="underlined-link" data-open="projectModal">Ask us directly <svg><use href="#i-arrow"/></svg></button></div>
+      <div class="faq-list">
+        <details open><summary>What types of organisations do you work with?<span>+</span></summary><p>We work across different contexts, including NGOs and development organisations, SMEs, corporate and professional firms, and educational or institutional settings. The scope is shaped around the organisation's needs.</p></details>
+        <details><summary>Can you develop a solution from an idea or early brief?<span>+</span></summary><p>Yes. An engagement can begin with discovery and advisory support to clarify the problem, requirements and options before a solution is scoped.</p></details>
+        <details><summary>How do you determine project timelines and costs?<span>+</span></summary><p>Timelines and costs depend on scope, complexity, integrations, content and delivery requirements. We first establish what is needed, then prepare an appropriate proposal.</p></details>
+        <details><summary>Will we be involved during development?<span>+</span></summary><p>Yes. We plan for collaboration, reviews and decisions at agreed stages so the work stays aligned with your requirements.</p></details>
+        <details><summary>Can existing clients track their projects online?<span>+</span></summary><p>The planned Client Portal is intended to provide a secure place for project updates, documents, messages and other engagement information. The portal shown in this prototype is a demonstration, not a live service.</p></details>
+      </div>
+    </section>
+
+    <section class="final-cta section-shell" id="project-cta"><div class="cta-pattern"><i></i><i></i><i></i></div><div class="cta-content"><div class="section-kicker light-kicker">12 / Start a conversation</div><h2>Have an idea worth<br><em>moving forward?</em></h2><p>Tell us what you're working towards. We'll help you identify a practical way to begin.</p><button class="button button-gold" data-open="projectModal">Start a Project <svg><use href="#i-arrow"/></svg></button></div><div class="cta-aside"><div class="cta-monogram">J<span>.</span></div><b>Technology<br>with purpose.</b><small>JHYMTECH SOLUTIONS</small></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main section-shell"><div class="footer-brand-col"><a class="brand brand-light" href="#top"><span class="brand-mark">J<span>.</span></span><span class="brand-name">jhymtech<small>solutions</small></span></a><p>Technology, business and development solutions for organisations ready to move forward.</p><span class="footer-location">Nigeria · Working across sectors</span></div><div class="footer-col"><b>Explore</b><a href="#solutions">Solutions</a><a href="#business">Business Development</a><a href="#portfolio">Our Portfolio</a><a href="#who">Who We Are</a><a href="#process">How We Work</a></div><div class="footer-col"><b>Discover</b><a href="#knowledge">Knowledge Centre</a><a href="#faq">FAQs</a><a href="#why">Why Jhymtech</a><button data-open="portalModal">Client Portal</button><a href="#project-cta">Start a Project</a></div><div class="footer-contact"><b>Let's talk about the work.</b><p>Have a question, an idea or a challenge to solve?</p><button class="footer-contact-link" data-open="projectModal">Start a conversation <svg><use href="#i-arrow"/></svg></button></div></div>
+    <div class="footer-bottom section-shell"><span>© <span id="year"></span> Jhymtech Solutions. All rights reserved.</span><span>Thoughtful by design. Practical by nature.</span><a href="#top">Back to top ↑</a></div>
   </footer>
 
-  <!-- ── WHATSAPP FLOAT ─────────────────────── -->
-  <a href="https://wa.me/2349092846548"
-     class="whatsapp-float"
-     target="_blank"
-     rel="noopener"
-     aria-label="Chat with us on WhatsApp">💬</a>
+  <!-- Project enquiry modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true"><section class="modal modal-project" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"><button class="modal-close" data-close aria-label="Close dialog"><svg><use href="#i-close"/></svg></button><div class="modal-aside"><div class="modal-aside-kicker">JHYMTECH / PROJECT ENQUIRY</div><div class="modal-aside-content"><span class="aside-index" id="projectAsideIndex">01 — 05</span><h2>Let's give<br>your idea<br><em>direction.</em></h2><p>A few guided steps will help us understand what you're looking to achieve.</p></div><div class="modal-aside-bottom">DEVELOPMENT PREVIEW — this guided form does not submit or store information yet.</div></div><div class="modal-main"><div class="form-progress"><div class="progress-top"><span id="projectStepLabel">STEP 01 OF 05</span><span id="projectPercent">20%</span></div><div class="progress-track"><i id="projectProgress" style="width:20%"></i></div></div><div id="projectFormArea"><h2 id="projectModalTitle">What do you need help with?</h2><p class="form-intro" id="projectStepIntro">Choose the area that best describes your requirement. You can add more context in the next step.</p><div id="projectStepContent"></div><div class="form-error" id="projectError" aria-live="polite"></div><div class="form-actions"><button class="button button-quiet" id="projectBack" type="button" disabled>Back</button><button class="button button-indigo" id="projectNext" type="button">Continue <svg><use href="#i-arrow"/></svg></button></div></div><div class="form-success" id="projectSuccess" hidden><div class="success-mark">✓</div><span>PROTOTYPE COMPLETE</span><h2>Enquiry journey<br><em>previewed.</em></h2><p>This demonstration has not sent or stored your information. In the production build, the request will be submitted securely and linked to your client account or enquiry record.</p><button class="button button-indigo" data-close>Close preview</button></div></div></section></div>
 
-  <script src="assets/js/main.js"></script>
+  <!-- Client portal modal -->
+  <div class="modal-backdrop" id="portalModal" aria-hidden="true"><section class="modal modal-portal" role="dialog" aria-modal="true" aria-labelledby="portalTitle"><button class="modal-close" data-close aria-label="Close dialog"><svg><use href="#i-close"/></svg></button><div class="portal-auth" id="portalAuth"><div class="portal-auth-brand"><span class="brand-mark">J<span>.</span></span><span>JHYMTECH / CLIENT SPACE</span></div><div class="portal-auth-copy"><div class="section-kicker">A connected client experience</div><h2 id="portalTitle">Your work.<br><em>One workspace.</em></h2><p>Access project updates, shared documents and conversations in one place.</p></div><div class="auth-tabs"><button class="active" data-auth-tab="signin">Sign in</button><button data-auth-tab="register">Create account</button></div><form id="authForm"><label>Email address<input type="email" id="authEmail" placeholder="you@organisation.com" required></label><label>Password<input type="password" id="authPassword" placeholder="Enter a password" minlength="6" required></label><div class="auth-extra"><label class="remember-label"><input type="checkbox"> Remember me</label><button type="button" class="inline-button" id="forgotPassword">Forgot password?</button></div><button class="button button-indigo auth-submit" type="submit" id="authSubmit">Sign in to Client Portal <svg><use href="#i-arrow"/></svg></button><p class="auth-demo-note" id="authDemoNote">DEVELOPMENT PREVIEW — authentication is simulated. Do not enter a real password or sensitive information.</p><div class="auth-message" id="authMessage" aria-live="polite"></div></form><div class="auth-privacy"><svg><use href="#i-shield"/></svg> Client access in the live platform will be protected by account authentication and role-based permissions.</div></div><div class="portal-dashboard" id="portalDashboard" hidden><div class="portal-dash-header"><div class="portal-dash-brand"><span class="brand-mark">J<span>.</span></span><div><b>Client Workspace</b><small>DEMONSTRATION ENVIRONMENT</small></div></div><button type="button" id="portalSignOut" class="portal-signout">Exit preview</button></div><div class="portal-welcome"><div><span class="section-kicker">YOUR JHYMTECH SPACE</span><h2>Welcome to your<br><em>workspace.</em></h2><p id="portalWelcomeEmail">A connected view of your engagement.</p></div><div class="portal-welcome-stamp">J<span>.</span></div></div><div class="portal-stat-grid"><div><small>ACTIVE PROJECTS</small><b>02</b><span>Sample data</span></div><div><small>SHARED FILES</small><b>06</b><span>Sample data</span></div><div><small>OPEN UPDATES</small><b>03</b><span>Sample data</span></div></div><div class="portal-workspace"><aside class="portal-sidebar"><button class="active" data-portal-tab="overview">Overview</button><button data-portal-tab="projects">My projects</button><button data-portal-tab="documents">Documents</button><button data-portal-tab="messages">Messages</button><button data-portal-tab="billing">Billing</button><button data-portal-tab="profile">My profile</button></aside><div class="portal-panel" id="portalPanel" aria-live="polite"></div></div><p class="portal-demo-warning">All names, counts and records in this workspace are illustrative sample data. No account or project record is created.</p></div></section></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/jhymtech-homepage-v2.js" defer></script>
 </body>
 </html>
